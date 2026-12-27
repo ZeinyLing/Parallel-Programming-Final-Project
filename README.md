@@ -1,5 +1,10 @@
 # Parallel Ant Colony Optimization for Emergency Evacuation Path Planning
 
+- 38組
+- 314551087 黃奕睿
+- 413551039 蘇智海
+- 314552041 葉又齊
+
 This project compares **Serial ACO**, **OpenMP ACO**, and **Pthreads ACO** for path planning on two-dimensional grid maps. All implementations use the same ACO parameters so that execution time, speedup, and parallel efficiency can be compared across map sizes and thread counts.
 
 ## Files
