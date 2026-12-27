@@ -1,5 +1,6 @@
-# Parallel Ant Colony Optimization for Emergency Evacuation Path Planning
+# Parallel Programming Final Project
 
+- Parallel Ant Colony Optimization for Emergency Evacuation Path Planning under Different Map Sizes
 - 38組
 - 314551087 黃奕睿
 - 413551039 蘇智海
