@@ -10,6 +10,7 @@ final/
 ├── serial.cpp          # Sequential ACO baseline
 ├── openmp.cpp          # OpenMP parallel ACO
 ├── pthread.cpp         # POSIX Threads parallel ACO
+├── figures        
 └── maps/               # Input grid maps (required to run the examples)
     ├── 128/
     ├── 256/
@@ -86,11 +87,26 @@ The generator places the start at the top-left and the exit at the bottom-right,
 | Configurations | 1 Serial + 4 OpenMP + 4 Pthreads per map |
 | Total runs | 4 × 10 × 9 = 360 |
 
-Outputs include the best path cost and execution time. For consistent comparisons, use the **same map file and ACO seed** across all three executables.
+## Results
 
-## Submission Notes
+The experimental results are summarized in the following figures:
 
-- **Keep:** the four `.cpp` files and the `maps/` input directories if the grader will run the supplied test maps.
-- **Optional:** compiled binaries (`serial`, `openmp`, `pthread`, `map_generator`), which can be regenerated using the build commands above.
-- **Usually unnecessary:** root-level `serial_*.txt`, `openmp_*.txt`, and `pthread_*.txt` execution logs. Keep them only if the assignment asks for raw results or reproducibility evidence.
-- The `.txt` **map inputs are different from logs**: do not delete `maps/*/*.txt` unless the grader will regenerate them with `map_generator`.
+- `figures/aco_execution_time.png`: Execution time comparison of Serial, OpenMP, and Pthreads across different map sizes and thread counts.
+- `figures/aco_speedup.png`: Speedup of OpenMP and Pthreads relative to the Serial baseline.
+- `figures/aco_efficiency.png`: Parallel efficiency of OpenMP and Pthreads under different thread counts.
+
+### Summary of Findings
+
+- OpenMP achieved the best execution time on the 128×128, 256×256, and 512×512 maps, especially with 4 threads.
+- Pthreads achieved the best execution time on the 1024×1024 map, with 4 threads giving the best overall result.
+- The maximum observed speedup was **3.931×**, achieved by Pthreads on the 1024×1024 map with 4 threads.
+- Increasing the number of threads did not always improve performance. In many cases, performance decreased at 8 or 16 threads due to synchronization and memory overhead.
+- Parallel efficiency was generally highest at 2 or 4 threads and dropped significantly at higher thread counts.
+
+### Figures
+
+![Execution Time](figures/aco_execution_time.png)
+
+![Speedup](figures/aco_speedup.png)
+
+![Parallel Efficiency](figures/aco_efficiency.png)
