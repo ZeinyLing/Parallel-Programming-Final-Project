@@ -11,7 +11,6 @@ This project compares **Serial ACO**, **OpenMP ACO**, and **Pthreads ACO** for p
 ## Files
 
 ```text
-final/
 ├── map_generator.cpp   # Generate feasible random grid maps
 ├── serial.cpp          # Sequential ACO baseline
 ├── openmp.cpp          # OpenMP parallel ACO
@@ -36,7 +35,7 @@ The reported experiments used Debian GNU/Linux 12 and g++ 12.2.0 on an Intel Xeo
 
 ## Build
 
-Run from the `final/` directory:
+Run from the directory:
 
 ```bash
 g++ -O2 -std=c++17 map_generator.cpp -o map_generator
